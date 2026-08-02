@@ -9,6 +9,13 @@ font menu, because neither is content and each is a chance to publish a worse
 thumbnail. When a particular post genuinely needs one, it is behind Advanced
 options.
 
+> **Picking this up after a break?** Read
+> **[docs/STATUS.md](docs/STATUS.md)** first — where things stand, what is
+> deployed, and the one item still open. Then
+> [docs/decisions.md](docs/decisions.md) for why the architecture is shaped the
+> way it is, and [docs/gotchas.md](docs/gotchas.md) for traps that have already
+> cost a day.
+
 ---
 
 ## The one idea worth knowing
