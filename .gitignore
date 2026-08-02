@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+
+# The built studio IS committed. Render's Python runtime has no Node, so the
+# interface has to arrive with the repository. Rebuild with `npm run build` in
+# frontend/ and commit the result whenever the UI changes.
+# frontend/dist/
+
+# Runtime state: user media and the JSON document store
+backend/assets/uploads/*
+backend/assets/logos/*
+backend/assets/ads/*
+backend/assets/exports/*
+backend/data/*.json
+!backend/assets/**/.gitkeep
+
+# Brand logos are NOT runtime state -- brand identity is hardcoded, and the
+# hosting filesystem is ephemeral, so they are committed.
+!backend/assets/brands/
+!backend/assets/brands/*.png
+
+# Generated: static font instances (rebuild with scripts/build_fonts.py).
+# The variable-font originals in _src/ are committed.
+backend/assets/fonts/*.ttf
+
+# OS
+Thumbs.db
+.DS_Store

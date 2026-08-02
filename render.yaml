@@ -1,0 +1,62 @@
+# Render blueprint. Connect the repository in Render and it reads this file --
+# no manual service configuration.
+#
+# Runs on Render's native Python runtime rather than Docker. That means no Node
+# at build time, so the studio is built locally and committed to the repository
+# (see `frontend/dist` and README "Deploying"). Render's runtimes are isolated
+# per language, so a Python service cannot run `npm run build`.
+#
+# Two things to know about the free plan:
+#
+#   1. The filesystem is ephemeral. Fonts, brand logos, templates and the built
+#      studio all come from the repository, so those always survive. Photos and
+#      advertisement banners uploaded through the studio are lost whenever the
+#      service restarts or redeploys. Attach a disk (a paid feature) and set
+#      NTS_MEDIA_DIR / NTS_DATA_DIR to keep them.
+#   2. A free service sleeps after ~15 minutes of inactivity, so the first
+#      request after a quiet spell takes roughly a minute.
+
+services:
+  - type: web
+    name: news-thumbnail-studio
+    runtime: python
+    plan: free
+    # Singapore is the closest Render region to Nepal.
+    region: singapore
+    autoDeploy: true
+
+    # Installs dependencies, generates the static font weights from the
+    # committed variable fonts, then refuses to finish if Devanagari cannot
+    # shape, a brand logo is missing or a template fails to render.
+    buildCommand: bash ./render-build.sh
+
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+
+    # Reports "degraded" with a list of problems when a font, a brand logo, a
+    # template or the built studio is missing, so a bad deploy is visible here
+    # rather than in a reader's news feed.
+    healthCheckPath: /api/health
+
+    envVars:
+      - key: NTS_DEBUG
+        value: "0"
+      # Same origin in production: the API and the studio are one service, so
+      # no cross-origin allowance is needed.
+      - key: NTS_CORS_ORIGINS
+        value: ""
+      - key: NTS_MAX_UPLOAD_BYTES
+        value: "12582912"
+      - key: PYTHONUNBUFFERED
+        value: "1"
+
+    # Uncomment on a paid plan to keep uploaded photos and banners across
+    # restarts. Both variables are already honoured by app/core/paths.py.
+    # disk:
+    #   name: studio-media
+    #   mountPath: /data
+    #   sizeGB: 1
+    # ...and add to envVars:
+    #   - key: NTS_MEDIA_DIR
+    #     value: /data/media
+    #   - key: NTS_DATA_DIR
+    #     value: /data/documents

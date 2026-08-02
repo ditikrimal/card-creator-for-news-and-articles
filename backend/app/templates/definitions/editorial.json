@@ -1,0 +1,158 @@
+{
+  "id": "editorial",
+  "name": "Editorial",
+  "description": "Photo runs to the top with the masthead over it. The everyday choice.",
+  "tags": ["general", "news", "default"],
+  "order": 10,
+  "defaults": {
+    "image": { "brightness": 0.84 }
+  },
+  "tokens": {
+    "surface": "#0C1016",
+    "ink": "#FFFFFF",
+    "muted": "#B9C2CE",
+    "accent": "@brand.accent",
+    "hairline": "@ink/16"
+  },
+  "canvas": {
+    "background": "@surface",
+    "margin": 0,
+    "safeArea": 40,
+    "adRadius": 12,
+    "adGap": 0
+  },
+  "root": {
+    "type": "stack",
+    "gap": 0,
+    "children": [
+      {
+        "type": "image",
+        "source": "hero",
+        "height": "flex",
+        "flex": 1,
+        "min_height": 740,
+        "radius": 0,
+        "fit": "cover",
+        "scrim": { "strength": 0.97, "height": 0.62 },
+        "placeholderText": "तस्बिर थप्नुहोस्  ·  Add a photo",
+        "overlays": [
+          {
+            "padding": [30, 34, 30, 34],
+            "align": "start",
+            "gap": 0,
+            "children": [
+              {
+                "type": "row",
+                "gap": 16,
+                "alignItems": "center",
+                "children": [
+                  {
+                    "type": "image",
+                    "source": "logo",
+                    "width": 300,
+                    "height": 96,
+                    "fit": "contain",
+                    "optional": true,
+                    "plate": {
+                      "fill": "#FFFFFF",
+                      "radius": 12,
+                      "padding": [11, 16, 11, 16]
+                    }
+                  },
+                  { "type": "spacer", "width": "flex" },
+                  {
+                    "type": "badge",
+                    "field": "date_text",
+                    "width": "auto",
+                    "family": "meta",
+                    "weight": 700,
+                    "size": 25,
+                    "fill": "@accent",
+                    "color": "#FFFFFF",
+                    "radius": 999,
+                    "padding": [12, 24]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "padding": [40, 40, 38, 40],
+            "align": "end",
+            "alignItems": "start",
+            "gap": 22,
+            "children": [
+              {
+                "type": "badge",
+                "field": "category",
+                "width": "auto",
+                "family": "display",
+                "weight": 800,
+                "size": 26,
+                "tracking": 0.06,
+                "transform": "upper",
+                "fill": "@accent",
+                "color": "#FFFFFF",
+                "radius": 6,
+                "padding": [12, 22]
+              },
+              {
+                "type": "text",
+                "field": "headline",
+                "family": "display",
+                "weight": 800,
+                "size": [56, 118],
+                "max_lines": 3,
+                "line_height": 1.13,
+                "tracking": -0.008,
+                "color": "@ink",
+                "hide_if_empty": false,
+                "placeholder": "मुख्य समाचार शीर्षक यहाँ लेख्नुहोस्"
+              }
+            ]
+          }
+        ]
+      },
+
+      {
+        "type": "row",
+        "height": 96,
+        "background": "@surface",
+        "padding": [0, 40, 0, 40],
+        "gap": 18,
+        "alignItems": "center",
+        "children": [
+          {
+            "type": "rule",
+            "width": 6,
+            "height": 34,
+            "radius": 3,
+            "color": "@accent",
+            "selfAlign": "center"
+          },
+          {
+            "type": "text",
+            "field": "footer_text",
+            "width": "flex",
+            "family": "display",
+            "weight": 700,
+            "size": [22, 32],
+            "max_lines": 1,
+            "color": "@ink",
+            "line_height": 1.2
+          },
+          {
+            "type": "text",
+            "field": "brand.website",
+            "width": "auto",
+            "family": "meta",
+            "weight": 500,
+            "size": 22,
+            "max_lines": 1,
+            "color": "@muted"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# Web layer
+fastapi==0.141.1
+uvicorn[standard]==0.52.0
+python-multipart==0.0.32
+pydantic==2.13.4
+
+# Rendering
+pillow==12.3.0
+numpy==2.5.1
+
+# Text shaping.  Pillow's wheels ship without libraqm, so Devanagari is shaped
+# with HarfBuzz and rasterised with FreeType instead of ImageDraw.text.
+uharfbuzz==0.56.0
+freetype-py==2.5.1
+
+# Build-time only: instances the variable fonts into static weights
+# (scripts/build_fonts.py).
+fonttools==4.63.0
+brotli==1.2.0

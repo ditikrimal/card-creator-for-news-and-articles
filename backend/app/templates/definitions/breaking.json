@@ -1,0 +1,171 @@
+{
+  "id": "breaking",
+  "name": "Breaking news",
+  "description": "Red alert bar and compact metadata. For urgent, time-critical posts.",
+  "tags": [
+    "urgent",
+    "alert",
+    "live"
+  ],
+  "order": 40,
+  "defaults": {
+    "category": "ब्रेकिंग",
+    "image": {
+      "brightness": 0.82
+    }
+  },
+  "tokens": {
+    "surface": "#0A0E14",
+    "ink": "#FFFFFF",
+    "muted": "#9FAAB8",
+    "alert": "#E00512",
+    "accent": "@alert",
+    "hairline": "@ink/16"
+  },
+  "canvas": {
+    "background": "@surface",
+    "margin": 0,
+    "adRadius": 12,
+    "adGap": 0
+  },
+  "root": {
+    "type": "stack",
+    "gap": 0,
+    "children": [
+      {
+        "type": "row",
+        "height": 86,
+        "background": "@alert",
+        "padding": [
+          0,
+          40,
+          0,
+          40
+        ],
+        "gap": 16,
+        "alignItems": "center",
+        "children": [
+          {
+            "type": "text",
+            "field": "category",
+            "width": "auto",
+            "family": "display",
+            "weight": 900,
+            "size": [
+              26,
+              36
+            ],
+            "tracking": 0.1,
+            "transform": "upper",
+            "max_lines": 1,
+            "color": "#FFFFFF",
+            "hide_if_empty": false,
+            "placeholder": "ब्रेकिंग"
+          },
+          {
+            "type": "spacer",
+            "width": "flex"
+          },
+          {
+            "type": "text",
+            "field": "date_text",
+            "width": "auto",
+            "family": "meta",
+            "weight": 700,
+            "size": 24,
+            "max_lines": 1,
+            "color": "#FFFFFFE0"
+          }
+        ]
+      },
+      {
+        "type": "image",
+        "source": "hero",
+        "height": "flex",
+        "flex": 1,
+        "min_height": 480,
+        "radius": 0,
+        "fit": "cover",
+        "scrim": {
+          "strength": 0.5,
+          "height": 0.35
+        }
+      },
+      {
+        "type": "stack",
+        "padding": [
+          34,
+          40,
+          30,
+          40
+        ],
+        "gap": 0,
+        "background": "@surface",
+        "children": [
+          {
+            "type": "text",
+            "field": "headline",
+            "family": "display",
+            "weight": 900,
+            "size": [
+              54,
+              108
+            ],
+            "max_lines": 3,
+            "line_height": 1.11,
+            "tracking": -0.009,
+            "color": "@ink",
+            "hide_if_empty": false,
+            "placeholder": "ब्रेकिंग समाचार शीर्षक यहाँ"
+          },
+          {
+            "type": "spacer",
+            "size": 24
+          },
+          {
+            "type": "row",
+            "gap": 16,
+            "alignItems": "center",
+            "children": [
+              {
+                "type": "image",
+                "source": "logo",
+                "width": 224,
+                "height": 56,
+                "fit": "contain",
+                "optional": true,
+                "plate": {
+                  "fill": "#FFFFFF",
+                  "radius": 9,
+                  "padding": [
+                    9,
+                    13,
+                    9,
+                    13
+                  ]
+                }
+              },
+              {
+                "type": "spacer",
+                "width": "flex"
+              },
+              {
+                "type": "text",
+                "field": "footer_text",
+                "width": "auto",
+                "family": "display",
+                "weight": 700,
+                "size": [
+                  21,
+                  29
+                ],
+                "max_lines": 1,
+                "color": "@ink"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

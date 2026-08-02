@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* --------------------------------------------------------------------------
+   News Thumbnail Studio
+
+   Built for someone who publishes several posts a day and does not think of
+   themselves as a designer. Two rules drive the interface:
+
+   1. The panel is light and the type is large. A dark, dense tool reads as
+      "for technical people"; this one should not.
+   2. The canvas sits on a neutral dark stage, because you cannot judge a
+      thumbnail's contrast against a white page. The artwork is the only
+      saturated thing on screen.
+
+   One accent -- a deep green reserved for the primary action and the current
+   selection. It stays out of the way of the brand reds and oranges that appear
+   inside the artwork itself.
+   -------------------------------------------------------------------------- */
+
+@theme {
+  --color-canvas: #afafaf;
+  --color-card: #ffffff;
+  --color-sunken: #eef1f4;
+  --color-line: #cfd4da;
+  --color-line-strong: #b3bac3;
+
+  --color-ink: #121820;
+  --color-ink-2: #525c6b;
+  --color-ink-3: #838d9b;
+
+  --color-accent: #0f7b5f;
+  --color-accent-hover: #0c6a51;
+  --color-accent-soft: #e7f4ef;
+
+  --color-stage: #22262d;
+
+  --color-danger: #c0392b;
+  --color-warn: #b3690d;
+  --color-good: #0f7b5f;
+
+  --font-sans: "NTS Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-deva: "NTS Sans Devanagari", "NTS Inter", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  /* Large, unmistakable focus ring -- this tool is used with a keyboard and
+     on touch screens by people who are not power users. */
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 12px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #8d949d;
+    border: 3.5px solid var(--color-canvas);
+    border-radius: 99px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #767d86;
+  }
+}
+
+@layer components {
+  /* Machine values only: pixel sizes, dimensions, counts. Never prose. */
+  .numeric {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+  }
+
+  .card {
+    background: var(--color-card);
+    border: 1px solid var(--color-line);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px #0000000f;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 13.5px;
+    font-weight: 550;
+    color: var(--color-ink-2);
+  }
+
+  /* Every input clears a 44px touch target. */
+  .control {
+    width: 100%;
+    min-height: 46px;
+    background: var(--color-card);
+    border: 1.5px solid var(--color-line-strong);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 15.5px;
+    color: var(--color-ink);
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease;
+  }
+  .control::placeholder {
+    color: var(--color-ink-3);
+  }
+  .control:hover:not(:disabled):not(:focus) {
+    border-color: #b6c0cc;
+  }
+  .control:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+
+  /* Range inputs, matched across engines so the accent is ours and not the
+     browser's default blue. */
+  .slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 22px;
+    background: transparent;
+    cursor: pointer;
+  }
+  .slider::-webkit-slider-runnable-track {
+    height: 5px;
+    border-radius: 99px;
+    background: var(--color-line-strong);
+  }
+  .slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin-top: -7.5px;
+    border-radius: 99px;
+    background: var(--color-accent);
+    border: 3px solid var(--color-card);
+    box-shadow: 0 1px 3px #00000038;
+  }
+  .slider::-moz-range-track {
+    height: 5px;
+    border-radius: 99px;
+    background: var(--color-line-strong);
+  }
+  .slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    border: 3px solid var(--color-card);
+    border-radius: 99px;
+    background: var(--color-accent);
+    box-shadow: 0 1px 3px #00000038;
+  }
+
+  /* A selectable tile: template, brand, banner, photo. */
+  .tile {
+    position: relative;
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--color-card);
+    border: 1.5px solid var(--color-line);
+    border-radius: 12px;
+    transition:
+      border-color 120ms ease,
+      box-shadow 120ms ease,
+      background 120ms ease;
+  }
+  .tile:hover {
+    border-color: var(--color-line-strong);
+    background: #fbfcfd;
+  }
+  .tile[aria-pressed="true"],
+  .tile[data-selected="true"] {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+  }
+}
+
+/* The proof sheet is the only element with real depth. */
+.proof-shadow {
+  box-shadow:
+    0 0 0 1px #0000001f,
+    0 20px 44px -14px #00000073;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

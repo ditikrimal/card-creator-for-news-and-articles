@@ -1,0 +1,52 @@
+{
+  "families": [
+    {
+      "key": "noto-sans-devanagari",
+      "label": "Noto Sans Devanagari",
+      "css_name": "NTS Sans Devanagari",
+      "kind": "sans",
+      "scripts": ["devanagari", "latin"],
+      "fallbacks": ["inter"],
+      "weights": {
+        "400": "NotoSansDevanagari-Regular.ttf",
+        "500": "NotoSansDevanagari-Medium.ttf",
+        "600": "NotoSansDevanagari-SemiBold.ttf",
+        "700": "NotoSansDevanagari-Bold.ttf",
+        "800": "NotoSansDevanagari-ExtraBold.ttf",
+        "900": "NotoSansDevanagari-Black.ttf"
+      }
+    },
+    {
+      "key": "noto-serif-devanagari",
+      "label": "Noto Serif Devanagari",
+      "css_name": "NTS Serif Devanagari",
+      "kind": "serif",
+      "scripts": ["devanagari", "latin"],
+      "fallbacks": ["noto-sans-devanagari", "inter"],
+      "weights": {
+        "400": "NotoSerifDevanagari-Regular.ttf",
+        "500": "NotoSerifDevanagari-Regular.ttf",
+        "600": "NotoSerifDevanagari-SemiBold.ttf",
+        "700": "NotoSerifDevanagari-Bold.ttf",
+        "800": "NotoSerifDevanagari-Bold.ttf",
+        "900": "NotoSerifDevanagari-Bold.ttf"
+      }
+    },
+    {
+      "key": "inter",
+      "label": "Inter",
+      "css_name": "NTS Inter",
+      "kind": "sans",
+      "scripts": ["latin"],
+      "fallbacks": ["noto-sans-devanagari"],
+      "weights": {
+        "400": "Inter-Regular.ttf",
+        "500": "Inter-Medium.ttf",
+        "600": "Inter-SemiBold.ttf",
+        "700": "Inter-Bold.ttf",
+        "800": "Inter-ExtraBold.ttf",
+        "900": "Inter-Black.ttf"
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "split",
+  "name": "Split layout",
+  "description": "Photo on top, headline on a clean slab below. Easiest to read in a busy feed.",
+  "tags": ["clear", "explainer", "health"],
+  "order": 30,
+  "defaults": {
+    "image": { "brightness": 1.0 }
+  },
+  "tokens": {
+    "surface": "#FFFFFF",
+    "ink": "#0E141B",
+    "muted": "#5B6A7A",
+    "accent": "@brand.accent",
+    "band": "@brand.primary",
+    "hairline": "@ink/12"
+  },
+  "canvas": {
+    "background": "@surface",
+    "margin": 0,
+    "adRadius": 12,
+    "adGap": 0
+  },
+  "root": {
+    "type": "stack",
+    "gap": 0,
+    "children": [
+      {
+        "type": "row",
+        "height": 124,
+        "background": "@band",
+        "padding": [0, 40, 0, 40],
+        "gap": 18,
+        "alignItems": "center",
+        "children": [
+          {
+            "type": "image",
+            "source": "logo",
+            "width": 300,
+            "height": 74,
+            "fit": "contain",
+            "optional": true,
+            "plate": { "fill": "#FFFFFF", "radius": 11, "padding": [11, 16, 11, 16] }
+          },
+          { "type": "spacer", "width": "flex" },
+          {
+            "type": "text",
+            "field": "date_text",
+            "width": "auto",
+            "family": "meta",
+            "weight": 600,
+            "size": 25,
+            "max_lines": 1,
+            "color": "#FFFFFFDE"
+          }
+        ]
+      },
+
+      {
+        "type": "image",
+        "source": "hero",
+        "height": "flex",
+        "flex": 1,
+        "min_height": 430,
+        "radius": 0,
+        "fit": "cover"
+      },
+
+      {
+        "type": "stack",
+        "padding": [36, 44, 34, 44],
+        "gap": 0,
+        "background": "@surface",
+        "children": [
+          {
+            "type": "badge",
+            "field": "category",
+            "width": "auto",
+            "selfAlign": "start",
+            "family": "display",
+            "weight": 800,
+            "size": 23,
+            "tracking": 0.06,
+            "transform": "upper",
+            "fill": "@accent",
+            "color": "#FFFFFF",
+            "radius": 5,
+            "padding": [10, 20]
+          },
+
+          { "type": "spacer", "size": 22 },
+
+          {
+            "type": "text",
+            "field": "headline",
+            "family": "display",
+            "weight": 800,
+            "size": [52, 104],
+            "max_lines": 3,
+            "line_height": 1.14,
+            "tracking": -0.007,
+            "color": "@ink",
+            "hide_if_empty": false,
+            "placeholder": "मुख्य समाचार शीर्षक यहाँ लेख्नुहोस्"
+          },
+
+          { "type": "spacer", "size": 26 },
+          { "type": "rule", "thickness": 1, "color": "@hairline" },
+          { "type": "spacer", "size": 18 },
+
+          {
+            "type": "row",
+            "gap": 18,
+            "justify": "between",
+            "alignItems": "center",
+            "children": [
+              {
+                "type": "text",
+                "field": "footer_text",
+                "width": "auto",
+                "family": "display",
+                "weight": 700,
+                "size": [21, 30],
+                "max_lines": 1,
+                "color": "@accent"
+              },
+              {
+                "type": "text",
+                "field": "brand.website",
+                "width": "auto",
+                "family": "meta",
+                "weight": 500,
+                "size": 22,
+                "max_lines": 1,
+                "color": "@muted"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

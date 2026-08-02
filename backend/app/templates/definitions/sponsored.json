@@ -1,0 +1,148 @@
+{
+  "id": "sponsored",
+  "name": "Sponsored post",
+  "description": "Clear disclosure and a larger advertisement area for paid placements.",
+  "tags": ["sponsored", "advertorial", "paid"],
+  "order": 50,
+  "defaults": {
+    "category": "प्रायोजित",
+    "image": { "brightness": 1.0 }
+  },
+  "tokens": {
+    "surface": "#F4F6F8",
+    "card": "#FFFFFF",
+    "ink": "#111820",
+    "muted": "#5A6774",
+    "accent": "@brand.accent",
+    "band": "@brand.primary",
+    "hairline": "@ink/12"
+  },
+  "canvas": {
+    "background": "@surface",
+    "margin": 0,
+    "adRadius": 14,
+    "adGap": 0,
+    "adScale": 1.45
+  },
+  "root": {
+    "type": "stack",
+    "gap": 0,
+    "children": [
+      {
+        "type": "row",
+        "height": 112,
+        "background": "@card",
+        "padding": [0, 40, 0, 40],
+        "gap": 18,
+        "alignItems": "center",
+        "children": [
+          {
+            "type": "image",
+            "source": "logo",
+            "width": 290,
+            "height": 68,
+            "fit": "contain",
+            "optional": true
+          },
+          { "type": "spacer", "width": "flex" },
+          {
+            "type": "badge",
+            "field": "category",
+            "width": "auto",
+            "family": "meta",
+            "weight": 700,
+            "size": 19,
+            "tracking": 0.12,
+            "transform": "upper",
+            "fill": "none",
+            "color": "@muted",
+            "radius": 5,
+            "padding": [9, 15],
+            "border": { "color": "@ink/24", "width": 1 }
+          }
+        ]
+      },
+
+      { "type": "rule", "thickness": 1, "color": "@hairline" },
+
+      {
+        "type": "image",
+        "source": "hero",
+        "height": "flex",
+        "flex": 1,
+        "min_height": 380,
+        "radius": 0,
+        "fit": "cover"
+      },
+
+      {
+        "type": "stack",
+        "padding": [34, 40, 28, 40],
+        "gap": 0,
+        "background": "@card",
+        "children": [
+          {
+            "type": "text",
+            "field": "headline",
+            "family": "display",
+            "weight": 800,
+            "size": [48, 96],
+            "max_lines": 3,
+            "line_height": 1.14,
+            "tracking": -0.007,
+            "color": "@ink",
+            "hide_if_empty": false,
+            "placeholder": "प्रस्तावको शीर्षक यहाँ"
+          },
+
+          { "type": "spacer", "size": 24 },
+
+          {
+            "type": "row",
+            "height": 78,
+            "background": "@band",
+            "radius": 12,
+            "padding": [0, 22, 0, 22],
+            "gap": 16,
+            "alignItems": "center",
+            "children": [
+              {
+                "type": "text",
+                "field": "footer_text",
+                "width": "flex",
+                "family": "display",
+                "weight": 700,
+                "size": [21, 30],
+                "max_lines": 1,
+                "color": "#FFFFFF"
+              },
+              {
+                "type": "text",
+                "field": "brand.website",
+                "width": "auto",
+                "family": "meta",
+                "weight": 600,
+                "size": 21,
+                "max_lines": 1,
+                "color": "#FFFFFFC7"
+              }
+            ]
+          },
+
+          { "type": "spacer", "size": 6 },
+
+          {
+            "type": "text",
+            "field": "date_text",
+            "family": "meta",
+            "weight": 500,
+            "size": 20,
+            "max_lines": 1,
+            "align": "right",
+            "color": "@muted"
+          }
+        ]
+      }
+    ]
+  }
+}
