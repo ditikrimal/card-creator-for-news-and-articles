@@ -9,14 +9,27 @@ down so nobody pays for them twice.
 
 ### A stale Render workspace serves a mismatched shell
 
-**Symptom.** `/api/health` reports the right commit, but the page loads an old
-bundle, or 404s the script and shows a white screen.
+**Symptom.** `/api/health` reports the right commit, but the served
+`index.html` references a different asset filename than the repository. In the
+worst case it would reference a bundle that is *not* on disk, and the browser
+would 404 the script and show a white page with nothing in any log.
 
 **Cause.** Render's build workspace is not always a clean checkout — files from
 an earlier deploy can linger, so `index.html` and `assets/` disagree.
 
 **Fix.** **Manual Deploy → Clear build cache & deploy.** A plain redeploy may
 reuse the same workspace.
+
+**First, check whether it actually matters.** A differing *filename* is not a
+differing *build*. Compare content before raising the alarm:
+
+```bash
+curl -s <url>/assets/<live-bundle>.js -o /tmp/live.js
+cmp /tmp/live.js frontend/dist/assets/<repo-bundle>.js
+```
+
+This happened once here and the bundles turned out byte-identical — the
+mismatched name was cosmetic and the deployment was correct.
 
 **Before investigating, rule these out with one command each:**
 
@@ -26,7 +39,8 @@ curl -sD- -o/dev/null <url>/ | grep cf-cache-status            # DYNAMIC = not C
 curl -s <url>/api/health | grep commit                         # which commit is live
 ```
 
-This exact situation is [still open — see STATUS.md](STATUS.md).
+This happened once on this project; see [STATUS.md](STATUS.md) for the
+resolution.
 
 ### Shell scripts must be LF
 

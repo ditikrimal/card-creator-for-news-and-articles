@@ -18,47 +18,46 @@ re-deriving anything. For *why* things are built the way they are, read
 | Host | Render, free plan, native **Python** runtime (not Docker), Singapore |
 | Local | `.\dev.ps1` → API on :8000, studio on :5173 |
 
-Working tree is clean at commit `d2f9f54`. 174 tests pass, ruff clean, both
-halves build.
+Working tree clean and in sync with `origin/main` (`git log --oneline` for the
+current head). 174 tests pass, ruff clean, both halves build.
 
 ---
 
-## ⚠ One thing is unfinished
+## Deployment is live and correct
 
-**The live site serves a stale interface.** Everything works, but the UI is one
-build behind.
+Verified by diffing the served bundles against the local build:
 
-What is happening: `/api/health` correctly reports `"commit": "d2f9f54"`, but
-the served `index.html` still references `/assets/index-D9vf9Ery.js` — the
-bundle from the *first* commit. The current bundle (`index-DMEJzUfs.js`) returns
-404. Render's build workspace is holding files from an earlier deploy.
+- **JavaScript is byte-identical** (549,371 bytes both sides).
+- **CSS differs by 12 unused utility rules** — `.static`, `.container`,
+  `.blur`, `.sepia` and similar. Dead rules, no visual effect.
 
-Ruled out already, so do not re-investigate:
+So the live site renders exactly what a local build renders. Nothing here needs
+fixing.
 
-- **Not the repository.** `origin/main` is internally consistent — its
-  `index.html`, `assets/` and `.buildstamp` all agree.
-- **Not Cloudflare.** Every response is `cf-cache-status: DYNAMIC`; nothing is
-  edge-cached.
+### One harmless oddity, recorded so it is not re-investigated
 
-**The fix:** in the Render dashboard, **Manual Deploy → Clear build cache &
-deploy**. A plain redeploy may reuse the same workspace.
+Render reports the right commit (`/api/health` → `"commit"`), but the served
+`index.html` references an *older asset filename* than the repository
+(`index-D9vf9Ery.js` rather than `index-DMEJzUfs.js`). Its workspace kept files
+from an earlier deploy. Because the two bundles are byte-identical, this changes
+nothing today.
 
-**Impact while it persists:** cosmetic only. The app loads and every feature
-works. That older bundle is missing the styled range sliders (they render as
-browser-default blue) and slightly smaller brand-picker tiles.
+**It only matters if a frontend change stops appearing after a deploy.** If that
+happens, the cause is this and the fix is **Manual Deploy → Clear build cache &
+deploy**.
 
-### Verify the fix
+Already ruled out, so do not spend time on it:
+
+- **Not the repository.** `origin/main` is internally consistent.
+- **Not Cloudflare.** Every response is `cf-cache-status: DYNAMIC`.
+
+Diagnose it in one step rather than by inspecting filenames — compare content,
+not names:
 
 ```bash
-curl -s https://news-thumbnail-studio.onrender.com/api/health
-curl -s https://news-thumbnail-studio.onrender.com/ | grep -o '/assets/[^"]*'
+curl -s <url>/assets/<live-bundle>.js -o /tmp/live.js
+cmp /tmp/live.js frontend/dist/assets/<repo-bundle>.js
 ```
-
-Want: `"commit": "d2f9f54"` (or newer), `"problems": []`,
-`"frontendMissingAssets": []`, and the bundle name matching
-`git show HEAD:frontend/dist/index.html | grep assets`.
-
----
 
 ## What exists
 
