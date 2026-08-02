@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import logging
+import os
+import re
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -90,6 +92,11 @@ def health() -> dict:
         problems.append(f"{len(template_errors)} template(s) failed to parse")
     if not FRONTEND_MOUNTED:
         problems.append("the built studio is missing; only the API is being served")
+    if FRONTEND_MISSING_ASSETS:
+        problems.append(
+            f"the studio shell references {len(FRONTEND_MISSING_ASSETS)} missing "
+            "bundle(s); the page will not load. Redeploy with the build cache cleared."
+        )
 
     return {
         "status": "ok" if not problems else "degraded",
@@ -98,6 +105,10 @@ def health() -> dict:
         "brands": len(brands.PRESETS),
         "fontFamilies": len(registry.families),
         "frontend": FRONTEND_MOUNTED,
+        "frontendMissingAssets": FRONTEND_MISSING_ASSETS,
+        # Which commit is actually running. Render injects this; without it,
+        # "is my change live?" takes a forensic session to answer.
+        "commit": (os.getenv("RENDER_GIT_COMMIT") or "")[:7],
         "problems": problems,
         "missingFonts": missing_fonts[:10],
         "missingBrandLogos": missing_logos,
@@ -109,6 +120,12 @@ def health() -> dict:
 #: because a service that serves the API but no interface looks healthy from
 #: every angle except a browser.
 FRONTEND_MOUNTED = False
+
+#: Bundles referenced by index.html that are not actually on disk. A deploy that
+#: leaves these mismatched serves a white page with nothing in any log to
+#: explain it -- the browser 404s on the script and stops. Checking at startup
+#: turns that into a plain sentence in the health response.
+FRONTEND_MISSING_ASSETS: list[str] = []
 
 
 def _mount_frontend() -> None:
@@ -125,6 +142,11 @@ def _mount_frontend() -> None:
 
     app.mount("/assets", StaticFiles(directory=dist / "assets"), name="spa-assets")
     FRONTEND_MOUNTED = True
+
+    html = index.read_text(encoding="utf-8", errors="replace")
+    for reference in re.findall(r'(?:src|href)="(/assets/[^"]+)"', html):
+        if not (dist / reference.lstrip("/")).is_file():
+            FRONTEND_MISSING_ASSETS.append(reference)
 
     @app.get("/{path:path}", include_in_schema=False)
     def spa(path: str):

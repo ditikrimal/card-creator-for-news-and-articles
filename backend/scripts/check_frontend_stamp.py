@@ -14,7 +14,6 @@ agree exactly; see ``frontend/scripts/stamp-build.mjs``.
 from __future__ import annotations
 
 import hashlib
-import sys
 from pathlib import Path
 
 FRONTEND = Path(__file__).resolve().parents[2] / "frontend"
