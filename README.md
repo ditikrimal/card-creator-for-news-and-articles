@@ -209,16 +209,28 @@ not renderer divergence.
 
 ## Deploying
 
-See **[docs/deployment.md](docs/deployment.md)**. Short version: connect the
-repo to Render, which reads `render.yaml` and builds the `Dockerfile`. The build
-fails rather than deploys if Devanagari cannot shape, a brand logo is missing,
-or any template fails to render.
+See **[docs/deployment.md](docs/deployment.md)**. Short version: push to GitHub,
+then in Render choose **New → Blueprint** and pick the repository — `render.yaml`
+configures everything.
 
-**On the free plan the filesystem is ephemeral.** Fonts, brand logos and
-templates are baked into the image and always survive. Photos and banners
-uploaded through the studio do not — they are lost on restart or redeploy. That
-is a platform limit, not a bug; the deployment doc explains how to fix it with a
-disk on a paid plan.
+It runs on Render's native Python runtime, not Docker. Render's runtimes are
+isolated per language, so there is no `npm` at build time, which means **the
+studio is built locally and committed** (`frontend/dist`). After changing the
+interface, run `npm run build` in `frontend/` and commit the result. The build
+script fails loudly if that step was forgotten rather than starting a service
+with an API and no interface.
+
+The build also refuses to finish if Devanagari cannot shape, a brand logo is
+missing, or any template fails to render — failures a health check would happily
+report as "ok" while every thumbnail shipped broken.
+
+**On the free plan the filesystem is ephemeral.** Fonts, brand logos, templates
+and the studio all come from the repository, so those always survive. Photos and
+banners uploaded through the studio do not — they are lost on restart or
+redeploy. That is a platform limit, not a bug; the deployment doc shows the two
+environment variables that fix it with a disk on a paid plan.
+
+A `Dockerfile` is included too, for hosts that prefer a container.
 
 ## Project structure
 

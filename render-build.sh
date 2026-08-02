@@ -24,6 +24,10 @@ if [ ! -f frontend/dist/index.html ]; then
 fi
 echo "    ok  frontend/dist present"
 
+# A build committed from older sources deploys the previous interface with no
+# error anywhere, which is a miserable thing to debug.
+python backend/scripts/check_frontend_stamp.py
+
 # Static instances are generated from the committed variable fonts: a third of
 # the size in the repository, and the two can never fall out of sync.
 echo "==> Building font weights"
