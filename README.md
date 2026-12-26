@@ -3,6 +3,8 @@
 A thumbnail tool for Nepali newsrooms. Pick a brand, add a photo, type a
 headline, download a PNG sized for Facebook, Instagram, YouTube or your site.
 
+![The studio with a demo headline](docs/screenshots/studio.png)
+
 It is built around one rule: **the operator makes content decisions, the
 application makes design decisions.** The main panel has no colour picker and no
 font menu, because neither is content and each is a chance to publish a worse
@@ -17,6 +19,12 @@ options.
 > cost a day.
 
 ---
+
+| Split layout | Full background |
+|---|---|
+| ![Split layout](docs/screenshots/split-layout.png) | ![Full background](docs/screenshots/full-background.png) |
+
+The photo and headline in these screenshots are demo content.
 
 ## The one idea worth knowing
 
